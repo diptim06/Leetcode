@@ -21,7 +21,18 @@ public:
     }
     int jump(vector<int>& nums) {
 
-        vector<int> dp(nums.size()+1, -1);
-        return solve(nums, 0, dp);
+        vector<int> dp(nums.size(), 1e9);
+        int n = nums.size();
+        dp[n - 1] = 0;
+
+        for (int i = n - 2; i >= 0; i--) 
+        {
+            for (int step = 1; step <= nums[i] && i + step < n; step++) 
+            {
+                dp[i] = min(dp[i], 1 + dp[i + step]);
+            }
+        }
+
+        return dp[0];
     }
 };
